@@ -120,6 +120,7 @@ html:not([data-theme="light"]) .maplibregl-ctrl-icon { filter: invert(1); }
 .dock, .dock ul { display: flex; align-items: center; gap: 4px; }
 .dock { gap: 8px; }
 .dock-bar .dock {
+  position: relative; isolation: isolate; scroll-behavior: smooth;
   margin: auto; width: fit-content; max-width: 100%; padding: 8px;
   background: #fff; color: #48484f; border: 1px solid #0001; border-radius: 23px;
   box-shadow: 0 4px 18px #0002;
@@ -134,14 +135,21 @@ html:not([data-theme="light"]) .maplibregl-ctrl-icon { filter: invert(1); }
 .dock > button { border-radius: 0 14px 14px 0; min-width: 52px; }
 .dock :is(a,button):is(:hover,:focus-visible) { background: #8882; }
 .dock-bar :focus-visible { outline-color: #27272a; }
-.dock-bar a[aria-current] { color: #fff; background: #27272a; }
+.dock-indicator {
+  position: absolute; left: 0; width: 44px; height: 44px; border-radius: 14px;
+  background: #27272a; pointer-events: none;
+  transform: translateX(var(--active-x, 8px));
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+.dock a svg { color: white; mix-blend-mode: difference; transition: transform .24s ease-out; }
+.dock a[aria-current] { background: none; }
 .dock-bar .dock-label {
   position: absolute; bottom: calc(100% + 8px); padding: 6px 10px; white-space: nowrap;
   background: #fff; color: #18181b; border-radius: 9px; font-size: 13px;
   box-shadow: 0 3px 12px #0003; opacity: 0; pointer-events: none;
 }
 @media (min-width: 681px) {
-  .dock-bar :is(a,button):is(:hover,:focus-visible) { transform: translateY(-6px) scale(1.14); }
+  .dock-bar :is(a,button):is(:hover,:focus-visible) svg { transform: translateY(-2px) scale(1.16); }
   .dock-bar :is(a,button):is(:hover,:focus-visible) .dock-label { opacity: 1; }
 }
 @media (max-width: 680px) {

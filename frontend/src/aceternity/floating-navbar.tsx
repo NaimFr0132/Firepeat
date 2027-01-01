@@ -39,8 +39,8 @@ export const FloatingNav = ({
 
   if (dock) return (
     <motion.div className={className} initial={false} inert={!dock.visible} aria-hidden={!dock.visible}
-      animate={{ y: dock.visible ? 0 : "110%", opacity: dock.visible ? 1 : 0 }}
-      transition={{ duration: 0.2 }}>
+      animate={{ y: dock.visible ? "0%" : "110%", opacity: dock.visible ? 1 : 0 }}
+      transition={{ duration: 0.38, ease: [0.22, 0.75, 0.3, 1] }}>
       {children}
     </motion.div>
   );

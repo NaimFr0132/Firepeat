@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useCan, useRealtime, useSession, useSite, useSiteAction } from "./api";
 import { Clock } from "./Clock";
@@ -19,11 +19,16 @@ const TITLES = Object.fromEntries(NAV.flatMap(([, items]) => items.map(([to, tex
 function Nav({ alerts, admin, children }: { alerts: number; admin: boolean; children: ReactNode }) {
   const nav = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
-  useEffect(() => {
-    nav.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [pathname]);
+  useLayoutEffect(() => {
+    const bar = nav.current!;
+    const active = bar.querySelector<HTMLElement>("[aria-current]");
+    if (!active) return;
+    bar.style.setProperty("--active-x", active.offsetLeft + "px");
+    bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2;
+  }, [pathname, admin]);
   return (
     <nav ref={nav} aria-label="Utama" className="dock">
+      <span className="dock-indicator" aria-hidden="true" />
       {NAV.map(([group, items]) => (
         <ul key={group} aria-label={group}>
           {items.filter(([to]) => to !== "/users" || admin).map(([to, text, icon]) => (
