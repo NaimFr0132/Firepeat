@@ -21,6 +21,7 @@ test("dock dan alert tersedia tanpa tombol menu", async ({ page }) => {
 
   await page.getByRole("link", { name: /Buka alert, \d+ aktif/ }).click();
   await expect(page).toHaveURL(/alerts/);
+  await expect(page.locator(".page-transition")).toHaveCSS("animation-name", "page-in");
   expect(errors).toEqual([]);
 });
 
@@ -76,6 +77,7 @@ test("jam lokal dan dock mengikuti arah gulir", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await login(page, "viewer", "light");
+  await expect(page.locator(".page-transition")).toHaveCSS("animation-name", "none");
   const clock = page.locator("header time[datetime]");
   await expect(clock).toHaveAttribute("datetime", /^\d{2}:\d{2}:\d{2}$/);
   const start = await clock.getAttribute("datetime");

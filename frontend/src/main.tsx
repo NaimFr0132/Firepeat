@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { MotionConfig } from "motion/react";
 import { lazy, StrictMode, Suspense, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import { ApiFailure, call, SessionContext, useCan } from "./api";
 import { Shell } from "./Shell";
 import { ThemeProvider } from "./theme";
@@ -39,6 +39,7 @@ function AdminOnly({ children }: { children: ReactNode }) {
 const Notice = ({ children }: { children: ReactNode }) => <div className="grid min-h-dvh place-items-center p-4"><div className="window w-full max-w-lg"><div className="bg-glass p-6">{children}</div></div></div>;
 
 function App() {
+  const { pathname } = useLocation();
   const session = useQuery({
     queryKey: ["me"], refetchInterval: 60_000,
     // Belum masuk adalah jawaban sah (null), bukan galat. Bila galat, tiap cek ulang membongkar formulir login dan menghapus ketikan.
@@ -56,20 +57,22 @@ function App() {
     <SessionContext.Provider value={{ me, site, setSite }}>
       <Shell key={site.id} onLogout={async () => { await call("/auth/logout", { method: "POST" }); location.replace("/"); /* muat ulang: data sesi lama tidak tersisa di memori */ }}>
         <Suspense fallback={<p role="status" className="waiting p-6 text-muted">Memuat halaman…</p>}>
-          <Routes>
-            <Route path="/overview" element={<OverviewPage />} />
-            <Route path="/monitoring" element={<MonitoringPage />} />
-            <Route path="/gis" element={<GisPage />} />
-            <Route path="/digital-twin" element={<Navigate to="/gis" replace />} />
-            <Route path="/prediction" element={<RiskPage />} />
-            <Route path="/response" element={<ResponsePage />} />
-            <Route path="/alerts" element={<AlertsPage />} />
-            <Route path="/water-control" element={<WaterPage />} />
-            <Route path="/iot" element={<IotPage />} />
-            <Route path="/reports" element={<ReportsPage />} />
-            <Route path="/users" element={<AdminOnly><UsersPage /></AdminOnly>} />
-            <Route path="*" element={<Navigate to="/overview" replace />} />
-          </Routes>
+          <div key={pathname} className="page-transition">
+            <Routes>
+              <Route path="/overview" element={<OverviewPage />} />
+              <Route path="/monitoring" element={<MonitoringPage />} />
+              <Route path="/gis" element={<GisPage />} />
+              <Route path="/digital-twin" element={<Navigate to="/gis" replace />} />
+              <Route path="/prediction" element={<RiskPage />} />
+              <Route path="/response" element={<ResponsePage />} />
+              <Route path="/alerts" element={<AlertsPage />} />
+              <Route path="/water-control" element={<WaterPage />} />
+              <Route path="/iot" element={<IotPage />} />
+              <Route path="/reports" element={<ReportsPage />} />
+              <Route path="/users" element={<AdminOnly><UsersPage /></AdminOnly>} />
+              <Route path="*" element={<Navigate to="/overview" replace />} />
+            </Routes>
+          </div>
         </Suspense>
       </Shell>
     </SessionContext.Provider>

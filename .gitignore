@@ -20,3 +20,7 @@ shots/
 /frontend/src/aceternity/*-demo.tsx
 /frontend/public/lawu-*.webp
 /scripts/make_wallpaper.py
+.vercel/
+.env.local
+.env.*.local
+/backend/app/demo/

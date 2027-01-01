@@ -39,6 +39,10 @@ async def broadcast_loop():
     # shortcut: polling outbox 300 ms; transaksi yang commit terbalik bisa terlewat, klien memuat ulang tiap 15 detik
     cursor = None
     while True:
+        if not clients:
+            cursor = None
+            await asyncio.sleep(0.3)
+            continue
         try:
             cursor, events = await run_in_threadpool(fetch, cursor)
             for site_id, event in events:

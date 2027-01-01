@@ -1,0 +1,18 @@
+.env
+.env.*
+.git
+.github
+backups
+how to use
+docs
+**/*.md
+*.zip
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+frontend/shots
+frontend/test-results
+frontend/src/aceternity/*-demo.tsx
+frontend/public/lawu-*.webp
