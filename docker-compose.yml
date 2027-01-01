@@ -1,0 +1,107 @@
+name: firepeat
+
+x-backend: &backend
+  build: ./backend
+  image: firepeat-backend
+  environment: &backend-env
+    APP_ENV: ${APP_ENV:-development}
+    DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://firepeat:${DB_PASSWORD}@db:5432/firepeat}
+    MQTT_HOST: broker
+    MQTT_PASSWORD: ${MQTT_PASSWORD}
+    FIRMS_MAP_KEY: ${FIRMS_MAP_KEY:-}
+    FIRMS_AUTO_SYNC: ${FIRMS_AUTO_SYNC:-false}
+    ROUTING_BASE_URL: ${ROUTING_BASE_URL:-}
+    COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    DEMO_PASSWORD: ${DEMO_PASSWORD}
+  volumes: ["./data/demo:/data/demo:ro"]
+  extra_hosts: ["host.docker.internal:host-gateway"]
+
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    profiles: [docker-db]
+    # shortcut: penyimpanan tidak menunggu disk karena HDD USB butuh 0,3-0,6 detik per fsync; listrik mati bisa
+    # menghilangkan data sekitar satu detik terakhir. Hapus baris ini bila data Docker sudah di SSD.
+    command: ["postgres", "-c", "synchronous_commit=off"]
+    environment:
+      POSTGRES_USER: firepeat
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Jalankan python scripts/init_env.py}
+      POSTGRES_DB: firepeat
+    volumes: ["db:/var/lib/postgresql/data"]
+    ports: ["127.0.0.1:${DB_PORT:-5433}:5432"]
+    healthcheck:
+      # -h localhost: server sementara saat inisialisasi hanya mendengar di socket
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "firepeat"]
+      interval: 2s
+      retries: 60
+
+  broker:
+    image: eclipse-mosquitto:2
+    entrypoint: ["sh", "/config/start.sh"]
+    environment:
+      MQTT_PASSWORD: ${MQTT_PASSWORD}
+      MQTT_SIM_PASSWORD: ${MQTT_SIM_PASSWORD}
+      MQTT_DEVICES: ${MQTT_DEVICES:-}
+    volumes: ["./infra/mosquitto:/config:ro", "broker:/mosquitto/data"]
+    ports: ["${MQTT_BIND:-127.0.0.1}:1883:1883"]
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: sh -c "alembic upgrade head && if [ \"$$SEED_DEMO\" = true ]; then python -m scripts.seed_demo; fi"
+    environment:
+      <<: *backend-env
+      SEED_DEMO: ${SIMULATION_ENABLED:-true}
+    depends_on:
+      db: { condition: service_healthy, required: false }
+
+  api:
+    <<: *backend
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health/ready', timeout=3)"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: python -m app.worker
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      broker: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/worker-alive') < 20"]
+      interval: 5s
+      retries: 6
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+
+  simulator:
+    image: firepeat-backend
+    profiles: [demo]
+    working_dir: /sim
+    user: root
+    command: python publish_telemetry.py
+    environment:
+      MQTT_HOST: broker
+      MQTT_SIM_PASSWORD: ${MQTT_SIM_PASSWORD}
+    volumes: ["./simulator:/sim:ro", "./data/demo:/data/demo:ro", "simstate:/state"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      broker: { condition: service_started }
+    restart: unless-stopped
+
+volumes:
+  db:
+  broker:
+  simstate:

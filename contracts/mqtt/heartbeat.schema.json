@@ -1,0 +1,83 @@
+{
+ "properties": {
+  "schema_version": {
+   "const": 1,
+   "title": "Schema Version",
+   "type": "integer"
+  },
+  "message_id": {
+   "maxLength": 80,
+   "minLength": 1,
+   "title": "Message Id",
+   "type": "string"
+  },
+  "device_code": {
+   "title": "Device Code",
+   "type": "string"
+  },
+  "observed_at": {
+   "anyOf": [
+    {
+     "format": "date-time",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Observed At"
+  },
+  "time_quality": {
+   "default": "UNSYNCED",
+   "enum": [
+    "SYNCED",
+    "UNSYNCED"
+   ],
+   "title": "Time Quality",
+   "type": "string"
+  },
+  "rssi_dbm": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Rssi Dbm"
+  },
+  "firmware_version": {
+   "maxLength": 40,
+   "title": "Firmware Version",
+   "type": "string"
+  },
+  "uptime_s": {
+   "default": 0,
+   "title": "Uptime S",
+   "type": "number"
+  },
+  "config_version": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Config Version"
+  }
+ },
+ "required": [
+  "schema_version",
+  "message_id",
+  "device_code",
+  "firmware_version"
+ ],
+ "title": "HeartbeatIn",
+ "type": "object"
+}

@@ -1,0 +1,21 @@
+user worker
+topic read firepeat/v1/+/+/+/telemetry
+topic read firepeat/v1/+/+/+/heartbeat
+topic read firepeat/v1/+/+/+/reported
+topic read firepeat/v1/+/+/+/ack
+topic write firepeat/v1/+/+/+/command
+
+# Simulator tidak dapat menyentuh topik live sama sekali.
+user simulator
+topic write firepeat/v1/simulation/+/+/telemetry
+topic write firepeat/v1/simulation/+/+/heartbeat
+topic write firepeat/v1/simulation/+/+/reported
+topic write firepeat/v1/simulation/+/+/ack
+topic read firepeat/v1/simulation/+/+/command
+
+# Alat asli: nama akun sama dengan kode perangkat, jadi tiap node hanya menyentuh topiknya sendiri.
+pattern write firepeat/v1/live/+/%u/telemetry
+pattern write firepeat/v1/live/+/%u/heartbeat
+pattern write firepeat/v1/live/+/%u/reported
+pattern write firepeat/v1/live/+/%u/ack
+pattern read firepeat/v1/live/+/%u/command

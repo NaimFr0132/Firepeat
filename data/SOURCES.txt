@@ -1,0 +1,12 @@
+# Sumber data
+
+| File | Asal | Lisensi | Batasan |
+|---|---|---|---|
+| `demo/{zones,posts,access_points,hotspots_fixture}.geojson` | Digambar untuk demo proyek ini di lereng barat Gunung Lawu | Milik tim | Fiktif. Bukan batas gambut, pos, atau hotspot nyata |
+| `demo/basemap.geojson` | Jalan, aliran air, dan nama tempat OpenStreetMap (Overpass, 24-12-2026), disederhanakan | ODbL 1.0, © kontributor OpenStreetMap | `speed_kmh` adalah asumsi per kelas jalan, bukan data survei |
+| `../frontend/public/geo/provinsi.json` | geoBoundaries IDN ADM1 (OpenStreetMap, 2017), disederhanakan | ODbL 1.0 | 34 provinsi, sebelum pemekaran Papua 2022 |
+| `../frontend/public/geo/kabupaten.json` | geoBoundaries IDN ADM2 (BPS, 2020), disederhanakan, danau dan hutan dibuang | CC BY 3.0 IGO | 514 kabupaten dan kota, garis hanya untuk orientasi |
+| `../frontend/public/geo/dem/` | Terrain Tiles di AWS (Mapzen, format terrarium) | Lihat atribusi sumbernya, antara lain SRTM | Hanya sekitar Gunung Lawu |
+| `demo/default_config.json` | Nilai uji antarmuka | Milik tim | Belum dikalibrasi, bukan ambang ilmiah |
+
+Data nyata lain (NASA FIRMS, batas gambut resmi) wajib dicatat di sini beserta atribusinya sebelum dipakai pada site LIVE.

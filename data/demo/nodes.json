@@ -1,0 +1,20 @@
+{
+ "node-01": {
+  "soil": 64,
+  "temperature": 29.5,
+  "humidity": 78,
+  "smoke": 7
+ },
+ "node-02": {
+  "soil": 49,
+  "temperature": 32,
+  "humidity": 67,
+  "smoke": 11
+ },
+ "node-03": {
+  "soil": 36,
+  "temperature": 34,
+  "humidity": 58,
+  "smoke": 15
+ }
+}

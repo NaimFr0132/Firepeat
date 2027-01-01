@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Token dari "DESIGN Glass ios.md". Tema awal terang. */
+:root {
+  color-scheme: dark;
+  --ink: #fafafa; --muted: #d4d4d8; --line: #ffffff2b; --control: #a1a1aa;
+  --glass: #18181b; --side: #18181b; --raised: #27272a; --bg: #18181b;
+  --shine: #ffffff20; --rim: #ffffff38;
+  --button: #37373b; --moss: #ffffff; --moss-ink: #18181b; --moss-soft: #424246;
+  --water: #7ec6ff; --peat: #4b3527; --peat-2: #6d4d37; --peat-3: #94704f; --root: #2a1c13;
+  --low: #ffffff; --moderate: #ffd066; --high: #ffb17a; --critical: #ffab9f; --unknown: #d4d4d8;
+  --on-status: #1a1512;
+  --wall-base: #353538;
+  --map-land: #1d2f2a; --map-sea: #14252b; --map-road: #9a8a76; --map-river: #3f7d93;
+  --gap: clamp(26px, 2.6vw, 48px); --pad: clamp(22px, 2.6vw, 46px);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --ink: #18181b; --muted: #52525b; --line: #18181b2b; --control: #71717a;
+  --glass: #ffffff; --side: #fff; --raised: #ffffff; --bg: #f4f4f5;
+  --shine: #ffffff52; --rim: #ffffffaa;
+  --button: #f4f4f5; --moss: #27272a; --moss-ink: #ffffff; --moss-soft: #e4e4e7;
+  --water: #1b68af; --peat: #5a3f2c; --peat-2: #7a5a41; --peat-3: #a37e5b; --root: #35241a;
+  --low: #303036; --moderate: #6d4000; --high: #903500; --critical: #95241c; --unknown: #52525b;
+  --on-status: #ffffff;
+  --wall-base: #e4e4e7;
+  --map-land: #dfe9e1; --map-sea: #c5dbe2; --map-road: #8b7a68; --map-river: #5f9db3;
+}
+
+@theme inline {
+  --color-bg: var(--bg); --color-raised: var(--raised); --color-line: var(--line);
+  --color-control: var(--control); --color-ink: var(--ink); --color-muted: var(--muted); --color-button: var(--button);
+  --color-moss: var(--moss); --color-moss-ink: var(--moss-ink); --color-moss-soft: var(--moss-soft);
+  --color-peat-3: var(--peat-3); --color-water: var(--water); --color-glass: var(--glass); --color-side: var(--side);
+  --color-low: var(--low); --color-moderate: var(--moderate); --color-high: var(--high);
+  --color-critical: var(--critical); --color-unknown: var(--unknown); --color-on-status: var(--on-status);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
+  --radius-sm: 8px; --radius-md: 11px; --radius-lg: 19px; --radius-xl: 24px;
+  /* Titik henti mengikuti bagian 6 dokumen desain. */
+  --breakpoint-sm: 641px; --breakpoint-md: 761px; --breakpoint-lg: 1101px; --breakpoint-xl: 1251px;
+}
+
+@layer base {
+  html { background: var(--wall-base); color: var(--ink); }
+  body { font: 16px/1.45 var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.2; text-wrap: balance; }
+  a[href], button, summary, select, label[for], [role="tab"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: pointer; }
+  :disabled, [aria-disabled="true"] { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--moss); outline-offset: 2px; }
+  input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  option { background: var(--raised); color: var(--ink); }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .window { overflow: hidden; }
+  .panel {
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: clamp(14px, 1.5vw, 24px);
+    box-shadow: 0 2px 6px #00000008;
+  }
+  .glass-toolbar {
+    background-image: linear-gradient(175deg, var(--shine), transparent 68%);
+    box-shadow: inset 0 -1px var(--rim);
+  }
+  .glass-selection {
+    background-image: linear-gradient(165deg, var(--shine), transparent);
+    box-shadow: inset 0 1px var(--rim), inset 0 -1px var(--shine), inset 0 0 8px var(--shine), 0 2px 6px #001c1814;
+  }
+  .glass-drawer {
+    background-color: color-mix(in srgb, var(--raised) 84%, transparent);
+    -webkit-backdrop-filter: blur(24px) grayscale(1);
+    backdrop-filter: blur(24px) grayscale(1);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: var(--bg); --side: var(--raised); }
+  .glass-drawer { background-color: var(--raised); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass: var(--bg); --side: var(--raised); --shine: transparent; --rim: transparent; }
+  .glass-drawer { background-color: var(--raised); }
+  .glass-drawer { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes wait { 50% { opacity: 0.35; } }
+.flowing { stroke-dasharray: 8 16; animation: flow 0.9s linear 5; }
+.waiting { animation: wait 1.4s ease-in-out 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+[data-far] .near-only { display: none; }
+[data-drawing] .maplibregl-marker { pointer-events: none; }
+
+/* Popup dan kontrol MapLibre mengikuti tema */
+.maplibregl-map.maplibregl-map { font: inherit; }
+.maplibregl-map .maplibregl-ctrl-group { background: var(--raised); border-radius: 11px; overflow: hidden; }
+.maplibregl-map .maplibregl-ctrl-scale { background: var(--raised); color: var(--ink); border-color: var(--ink); }
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib { font-size: 0.8rem; background: var(--raised); color: var(--ink); }
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib a { color: inherit; text-decoration: underline; }
+html:not([data-theme="light"]) .maplibregl-ctrl-icon { filter: invert(1); }
+
+/* Sisakan ruang gulir yang sama saat dock bergeser agar arah gulir tidak berbalik. */
+#isi:has(+ .dock-bar[inert]) {
+  margin-bottom: calc(-68px - max(12px, env(safe-area-inset-bottom)));
+}
+#isi:has(+ .dock-bar[inert]) footer {
+  margin-bottom: calc(68px + max(12px, env(safe-area-inset-bottom)));
+}
+.dock-bar {
+  position: relative; z-index: 20;
+  padding: 6px 10px max(12px, env(safe-area-inset-bottom));
+}
+.dock, .dock ul { display: flex; align-items: center; gap: 4px; }
+.dock { gap: 8px; }
+.dock-bar .dock {
+  margin: auto; width: fit-content; max-width: 100%; padding: 8px;
+  background: #fff; color: #48484f; border: 1px solid #0001; border-radius: 23px;
+  box-shadow: 0 4px 18px #0002;
+}
+.dock ul { flex: none; }
+.dock ul + ul, .dock > button { border-left: 1px solid #8884; padding-left: 8px; }
+.dock a, .dock button {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; border-radius: 14px;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1.4), background .2s;
+}
+.dock > button { border-radius: 0 14px 14px 0; min-width: 52px; }
+.dock :is(a,button):is(:hover,:focus-visible) { background: #8882; }
+.dock-bar :focus-visible { outline-color: #27272a; }
+.dock-bar a[aria-current] { color: #fff; background: #27272a; }
+.dock-bar .dock-label {
+  position: absolute; bottom: calc(100% + 8px); padding: 6px 10px; white-space: nowrap;
+  background: #fff; color: #18181b; border-radius: 9px; font-size: 13px;
+  box-shadow: 0 3px 12px #0003; opacity: 0; pointer-events: none;
+}
+@media (min-width: 681px) {
+  .dock-bar :is(a,button):is(:hover,:focus-visible) { transform: translateY(-6px) scale(1.14); }
+  .dock-bar :is(a,button):is(:hover,:focus-visible) .dock-label { opacity: 1; }
+}
+@media (max-width: 680px) {
+  .dock-bar .dock { overflow-x: auto; scrollbar-width: none; }
+  .dock-bar .dock-label { display: none; }
+}
+.seconds {
+  display: block; width: 100%; height: 44px; appearance: none; cursor: pointer;
+  border-block: 8px solid transparent; border-radius: 22px;
+  background:
+    radial-gradient(circle, var(--control) 1.6px, transparent 2px) center / 20% 100% repeat-x,
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 45%, var(--raised)) var(--fill), var(--moss-soft) var(--fill));
+  background-clip: padding-box;
+}
+.seconds::-webkit-slider-thumb {
+  appearance: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 2px 6px #0003;
+}
+.seconds::-moz-range-thumb { width: 24px; height: 24px; border: none; border-radius: 50%; background: var(--accent); }
+.seconds:disabled { cursor: default; filter: grayscale(1); }

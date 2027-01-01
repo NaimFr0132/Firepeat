@@ -1,0 +1,100 @@
+{
+ "properties": {
+  "schema_version": {
+   "const": 1,
+   "title": "Schema Version",
+   "type": "integer"
+  },
+  "message_id": {
+   "maxLength": 80,
+   "minLength": 1,
+   "title": "Message Id",
+   "type": "string"
+  },
+  "device_code": {
+   "title": "Device Code",
+   "type": "string"
+  },
+  "observed_at": {
+   "anyOf": [
+    {
+     "format": "date-time",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Observed At"
+  },
+  "time_quality": {
+   "default": "UNSYNCED",
+   "enum": [
+    "SYNCED",
+    "UNSYNCED"
+   ],
+   "title": "Time Quality",
+   "type": "string"
+  },
+  "rssi_dbm": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Rssi Dbm"
+  },
+  "command_id": {
+   "format": "uuid",
+   "title": "Command Id",
+   "type": "string"
+  },
+  "status": {
+   "enum": [
+    "APPLIED",
+    "REJECTED"
+   ],
+   "title": "Status",
+   "type": "string"
+  },
+  "applied_config_version": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Applied Config Version"
+  },
+  "reason_code": {
+   "anyOf": [
+    {
+     "maxLength": 60,
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Reason Code"
+  }
+ },
+ "required": [
+  "schema_version",
+  "message_id",
+  "device_code",
+  "command_id",
+  "status"
+ ],
+ "title": "AckIn",
+ "type": "object"
+}

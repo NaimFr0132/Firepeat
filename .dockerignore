@@ -1,0 +1,11 @@
+node_modules
+**/node_modules
+**/.venv
+.git
+.env
+*.zip
+backups
+how to use
+frontend/dist
+frontend/shots
+frontend/test-results

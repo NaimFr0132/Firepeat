@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type": "Feature", "properties": {"id": "fx-001", "confidence": "nominal", "frp_mw": 4.2, "hours_ago": 2}, "geometry": {"type": "Point", "coordinates": [111.148, -7.637]}},
+{"type": "Feature", "properties": {"id": "fx-002", "confidence": "high", "frp_mw": 11.8, "hours_ago": 5}, "geometry": {"type": "Point", "coordinates": [111.175, -7.657]}},
+{"type": "Feature", "properties": {"id": "fx-003", "confidence": "low", "frp_mw": 1.6, "hours_ago": 50}, "geometry": {"type": "Point", "coordinates": [111.136, -7.622]}},
+{"type": "Feature", "properties": {"id": "fx-004", "confidence": "nominal", "frp_mw": 3.1, "hours_ago": 9}, "geometry": {"type": "Point", "coordinates": [111.108, -7.636]}}
+]}

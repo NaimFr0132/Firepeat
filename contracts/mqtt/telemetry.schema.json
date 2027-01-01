@@ -1,0 +1,175 @@
+{
+ "$defs": {
+  "ReadingIn": {
+   "properties": {
+    "sensor_code": {
+     "maxLength": 40,
+     "title": "Sensor Code",
+     "type": "string"
+    },
+    "channel_code": {
+     "maxLength": 40,
+     "title": "Channel Code",
+     "type": "string"
+    },
+    "value_num": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value Num"
+    },
+    "value_bool": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Value Bool"
+    },
+    "raw_value": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Raw Value"
+    },
+    "quality": {
+     "enum": [
+      "VALID",
+      "WARMUP",
+      "INVALID",
+      "MISSING",
+      "STALE"
+     ],
+     "title": "Quality",
+     "type": "string"
+    },
+    "calibration_version": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Calibration Version"
+    }
+   },
+   "required": [
+    "sensor_code",
+    "channel_code",
+    "quality"
+   ],
+   "title": "ReadingIn",
+   "type": "object"
+  }
+ },
+ "properties": {
+  "schema_version": {
+   "const": 1,
+   "title": "Schema Version",
+   "type": "integer"
+  },
+  "message_id": {
+   "maxLength": 80,
+   "minLength": 1,
+   "title": "Message Id",
+   "type": "string"
+  },
+  "device_code": {
+   "title": "Device Code",
+   "type": "string"
+  },
+  "observed_at": {
+   "anyOf": [
+    {
+     "format": "date-time",
+     "type": "string"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Observed At"
+  },
+  "time_quality": {
+   "default": "UNSYNCED",
+   "enum": [
+    "SYNCED",
+    "UNSYNCED"
+   ],
+   "title": "Time Quality",
+   "type": "string"
+  },
+  "rssi_dbm": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Rssi Dbm"
+  },
+  "boot_id": {
+   "default": "",
+   "maxLength": 40,
+   "title": "Boot Id",
+   "type": "string"
+  },
+  "seq": {
+   "default": 0,
+   "title": "Seq",
+   "type": "integer"
+  },
+  "config_version": {
+   "anyOf": [
+    {
+     "type": "integer"
+    },
+    {
+     "type": "null"
+    }
+   ],
+   "default": null,
+   "title": "Config Version"
+  },
+  "readings": {
+   "items": {
+    "$ref": "#/$defs/ReadingIn"
+   },
+   "maxItems": 32,
+   "minItems": 1,
+   "title": "Readings",
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "message_id",
+  "device_code",
+  "readings"
+ ],
+ "title": "TelemetryIn",
+ "type": "object"
+}

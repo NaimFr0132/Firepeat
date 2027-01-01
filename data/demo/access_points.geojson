@@ -1,0 +1,7 @@
+{"type":"FeatureCollection","features":[
+{"type": "Feature", "properties": {"name": "Akses A, jalan desa", "status": "VERIFIED", "zone": "zona-a"}, "geometry": {"type": "Point", "coordinates": [111.12319, -7.61829]}},
+{"type": "Feature", "properties": {"name": "Akses B, jalan kebun", "status": "VERIFIED", "zone": "zona-b"}, "geometry": {"type": "Point", "coordinates": [111.12936, -7.64072]}},
+{"type": "Feature", "properties": {"name": "Akses C, simpang utama", "status": "UNVERIFIED", "zone": "zona-c"}, "geometry": {"type": "Point", "coordinates": [111.166, -7.6677]}},
+{"type": "Feature", "properties": {"name": "Akses D, hutan lereng atas", "status": "VERIFIED", "zone": "zona-b"}, "geometry": {"type": "Point", "coordinates": [111.165, -7.64]}},
+{"type": "Feature", "properties": {"name": "Akses E, jembatan timur", "status": "BLOCKED", "zone": "zona-c"}, "geometry": {"type": "Point", "coordinates": [111.17836, -7.66624]}}
+]}

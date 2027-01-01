@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type": "Feature", "properties": {"code": "zona-a", "name": "Zona A Utara"}, "geometry": {"type": "MultiPolygon", "coordinates": [[[[111.126, -7.61], [111.141, -7.607], [111.149, -7.616], [111.145, -7.626], [111.13, -7.627], [111.126, -7.61]]]]}},
+{"type": "Feature", "properties": {"code": "zona-b", "name": "Zona B Tengah"}, "geometry": {"type": "MultiPolygon", "coordinates": [[[[111.135, -7.633], [111.15, -7.63], [111.159, -7.636], [111.156, -7.647], [111.142, -7.65], [111.135, -7.645], [111.135, -7.633]]]]}},
+{"type": "Feature", "properties": {"code": "zona-c", "name": "Zona C Selatan"}, "geometry": {"type": "MultiPolygon", "coordinates": [[[[111.16, -7.652], [111.175, -7.648], [111.184, -7.654], [111.181, -7.661], [111.164, -7.662], [111.16, -7.652]]]]}}
+]}

@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type": "Feature", "properties": {"code": "pos-01", "name": "Pos Barat"}, "geometry": {"type": "Point", "coordinates": [111.11129, -7.65484]}},
+{"type": "Feature", "properties": {"code": "pos-02", "name": "Pos Timur"}, "geometry": {"type": "Point", "coordinates": [111.15736, -7.66553]}},
+{"type": "Feature", "properties": {"code": "pos-03", "name": "Pos Utara"}, "geometry": {"type": "Point", "coordinates": [111.11546, -7.61177]}}
+]}

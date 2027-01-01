@@ -1,0 +1,73 @@
+{
+ "note": "Ambang uji antarmuka, belum dikalibrasi",
+ "report_interval_seconds": 5,
+ "heartbeat_interval_seconds": 5,
+ "sensor_rules": [
+  {
+   "sensor_code": "mq-1",
+   "channel_code": "index",
+   "direction": "HIGH",
+   "threshold": 60,
+   "hysteresis": 5,
+   "dwell_seconds": 10
+  },
+  {
+   "sensor_code": "dht-1",
+   "channel_code": "temperature",
+   "direction": "HIGH",
+   "threshold": 40,
+   "hysteresis": 2,
+   "dwell_seconds": 15
+  },
+  {
+   "sensor_code": "dht-1",
+   "channel_code": "humidity",
+   "direction": "LOW",
+   "threshold": 35,
+   "hysteresis": 5,
+   "dwell_seconds": 15
+  },
+  {
+   "sensor_code": "flame-1",
+   "channel_code": "detected",
+   "direction": "TRUE",
+   "threshold": null,
+   "hysteresis": null,
+   "dwell_seconds": 2
+  },
+  {
+   "sensor_code": "soil-1",
+   "channel_code": "index",
+   "direction": "LOW",
+   "threshold": 25,
+   "hysteresis": 5,
+   "dwell_seconds": 15
+  }
+ ],
+ "lcd": {
+  "mode": "AUTO",
+  "profiles": {
+   "NORMAL": [
+    "FIREPEAT ONLINE",
+    "SYSTEM NORMAL"
+   ],
+   "WARNING": [
+    "WARNING",
+    "CHECK SENSOR"
+   ],
+   "DANGER": [
+    "EMERGENCY",
+    "FIRE INDICATION"
+   ],
+   "OFFLINE": [
+    "OFFLINE",
+    "CHECK NETWORK"
+   ]
+  },
+  "custom_lines": [
+   "FIREPEAT",
+   "DEMO MODE"
+  ],
+  "custom_expire_seconds": 60
+ }
+}

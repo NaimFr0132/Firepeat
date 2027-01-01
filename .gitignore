@@ -1,0 +1,22 @@
+.env
+how to use/
+node_modules/
+dist/
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+backups/
+test-results/
+shots/
+
+# Dokumen kerja lokal dan arsip rancangan
+*.[mM][dD]
+!/README.md
+/docs/
+/FIREPEAT-Documentation.zip
+
+# Contoh UI dan latar lama
+/frontend/src/aceternity/*-demo.tsx
+/frontend/public/lawu-*.webp
+/scripts/make_wallpaper.py
